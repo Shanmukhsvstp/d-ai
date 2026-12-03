@@ -105,7 +105,10 @@ export default function Chat() {
           {user.profile_picture && <img src={user.profile_picture} alt="" style={s.avatar} referrerPolicy="no-referrer" />}
           <span>{user.display_name}</span>
         </div>
-        <button style={s.logout} onClick={logout}>Logout</button>
+        <div style={{ display: "flex", gap: 8 }}>
+          {user.admin && <button style={s.logout} onClick={() => router.push("/playground")}>Database playground</button>}
+          <button style={s.logout} onClick={logout}>Logout</button>
+        </div>
       </div>
 
       <div style={s.messages}>

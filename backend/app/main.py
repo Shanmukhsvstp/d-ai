@@ -3,6 +3,7 @@ from fastapi import FastAPI
 from app.routes import user
 from app.routes import auth
 from app.routes import agent
+from app.routes import playground
 from fastapi import APIRouter
 from starlette.middleware.sessions import SessionMiddleware
 import os
@@ -27,6 +28,7 @@ api_router = APIRouter(prefix="/api") # API Router
 api_router.include_router(auth.router)
 api_router.include_router(user.router)
 api_router.include_router(agent.router)
+api_router.include_router(playground.router)
 app.add_middleware(SessionMiddleware, 
         secret_key=os.getenv("JWT_SECRET"),
         max_age=7 * 24 * 60 * 60, # cookie lives for 14 days

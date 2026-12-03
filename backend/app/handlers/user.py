@@ -68,6 +68,7 @@ async def fetchUser(token, db):
         "display_name": fetched_data.display_name,
         "name": fetched_data.name,
         "profile_picture": fetched_data.profile_picture,
+        "admin": fetched_data.admin,
         "joined_on": fetched_data.created_at,
         "expires_at": raw_user["exp"],
         "token": token
